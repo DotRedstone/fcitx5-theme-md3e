@@ -1,0 +1,29 @@
+[config]
+
+[templates.md3e]
+input_path = "templates/theme.conf.tmpl"
+output_path = "build/md3e/theme.conf"
+
+[templates.md3e-panel]
+input_path = "templates/panel.svg.tmpl"
+output_path = "build/md3e/panel.svg"
+
+[templates.md3e-selected]
+input_path = "templates/selected.svg.tmpl"
+output_path = "build/md3e/selected.svg"
+
+[templates.md3e-previous]
+input_path = "templates/previous.svg.tmpl"
+output_path = "build/md3e/previous.svg"
+
+[templates.md3e-next]
+input_path = "templates/next.svg.tmpl"
+output_path = "build/md3e/next.svg"
+
+[templates.md3e-check]
+input_path = "templates/check.svg.tmpl"
+output_path = "build/md3e/check.svg"
+
+[templates.md3e-arrow]
+input_path = "templates/arrow.svg.tmpl"
+output_path = "build/md3e/arrow.svg"
