@@ -1,6 +1,6 @@
 # fcitx5-theme-md3e
 
-Fcitx5 ClassicUI 的 Material 3 Expressive 主题。横竖排共用一套模板，选中项左侧有短标记，翻页按钮成组显示。使用 Matugen 生成明暗配色，无需安装额外的输入法插件。
+Fcitx5 ClassicUI 的 Material 3 Expressive 主题。候选框和菜单使用无边框色面，胶囊形色块标出选中的候选词。横竖排共用一套模板，翻页按钮成组显示。使用 Matugen 生成明暗配色，无需安装额外的输入法插件。
 
 | 浅色 | 深色 |
 | --- | --- |
@@ -21,9 +21,10 @@ matugen color hex '#6750a4' --config "$PWD/matugen.toml" --type scheme-tonal-spo
 
 | Material 角色 | 用途 |
 | --- | --- |
-| `surface_container`、`outline_variant` | 面板、边框 |
-| `on_surface`、`on_surface_variant` | 正文、翻页、序号及注释 |
-| `primary_container`、`on_primary_container`、`primary` | 选中底、选中文字和强调色 |
+| `secondary_container` | 候选框和菜单底色 |
+| `on_surface` | 正文、翻页、序号及注释 |
+| `primary`、`on_primary` | 选中项底色和文字 |
+| `outline_variant` | 菜单分隔线 |
 
 ## 安装与恢复
 
@@ -34,7 +35,7 @@ matugen color hex '#6750a4' --config "$PWD/matugen.toml" --type scheme-tonal-spo
 
 ## 验证
 
-安装 Python 3 和 Matugen 后，在项目根运行 `python3 -IB tests/check.py`。脚本在临时目录中分别生成明暗主题，检查七个文件、SVG 引用和九宫格边距。它不会修改现有输入法设置。
+安装 Python 3 和 Matugen 后，在项目根运行 `python3 -IB tests/check.py`。脚本在临时目录中分别生成明暗主题，检查七个文件、SVG 引用、无边框样式和九宫格边距。它不会修改现有输入法设置。
 
 ## 许可
 
