@@ -47,10 +47,17 @@ def check(work, mode):
         assert "{{" not in path.read_text(encoding="utf-8"), path.name
     config = ConfigParser(interpolation=None)
     config.read(target / "theme.conf", encoding="utf-8")
+    assert config["Menu/Background"].getint("BorderWidth") == 0
     for section, name in IMAGES.items():
         assert config[section]["Image"] == name
         svg = ElementTree.parse(target / name).getroot()
         assert svg.tag == "{http://www.w3.org/2000/svg}svg" and len(svg)
+        if name in ("panel.svg", "selected.svg"):
+            # 面板和选中项只靠色面区分，翻页箭头和勾选图标仍可描边。
+            assert all(node.get("stroke", "none") == "none" for node in svg.iter())
+            assert len(svg) == 1 and svg[0].get("fill") not in (None, "none")
+            role = "Menu/Background" if name == "panel.svg" else "Menu/Highlight"
+            assert svg[0].get("fill") == config[role]["Color"]
         if section + "/Margin" in config:
             margins = config[section + "/Margin"]
             assert margins.getint("Left") + margins.getint("Right") < int(
