@@ -48,6 +48,10 @@ def check(work, mode):
     config = ConfigParser(interpolation=None)
     config.read(target / "theme.conf", encoding="utf-8")
     assert config["Menu/Background"].getint("BorderWidth") == 0
+    # 字体和缩放由宿主决定，验证影响行高的上下留白。
+    for part, padding in (("TextMargin", 5), ("ContentMargin", 7), ("Highlight/Margin", 5)):
+        margin = config[f"InputPanel/{part}"]
+        assert margin.getint("Top") == margin.getint("Bottom") == padding, part
     for section, name in IMAGES.items():
         assert config[section]["Image"] == name
         svg = ElementTree.parse(target / name).getroot()
